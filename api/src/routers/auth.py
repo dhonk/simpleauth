@@ -11,7 +11,7 @@ router = APIRouter()
 
 
 @router.post("/login")
-def login(credentials: Login, session: DBSession):
+async def login(credentials: Login, session: DBSession):
     repository = get_user_repository(session)
     user = repository.get_user_by_email(credentials.email)
 
@@ -22,5 +22,4 @@ def login(credentials: Login, session: DBSession):
         raise exceptions.NotAuthorized(detail="Invalid username or password.")
 
     session_token = secrets.token_urlsafe(32)
-
     

@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import Depends
 from sqlalchemy.orm import Session, sessionmaker
 
-from db.engine import engine
+from src.db.engine import engine
 
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
