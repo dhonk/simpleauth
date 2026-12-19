@@ -8,7 +8,7 @@ username_allowlist = re.compile(r"^[a-zA-Z0-9_\-\.]{1,25}$")
 def email(value: str) -> str:
     try:
         validate_email(value)
-        return email
+        return value
     except EmailNotValidError as e:
         raise ValueError(str(e))
 
